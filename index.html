@@ -35,6 +35,43 @@
         </button>
     </div>
 
+    <br>
+
+    <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+        <P>Encrypted Code (Send This To 2nd User):</P>
+        <textarea id="cipherOutput" rows="3" cols="40" readonly
+            style="color: rgb(62, 141, 210); border: 1px solid rgb(62, 141, 210); padding: 8px;"></textarea>
+    </div>
+
+    <br><br><br>
+
+    <!-- User 2: Decrypt Section -->
+    <div style="Position: relative; text-align: center; color: rgba(172, 205, 234, 0.87);">
+        <h2>2nd User: Paste Code To Recover</h2>
+    </div>
+    <div style="Position: relative; text-align: center;">
+        <textarea id="cipherInput" rows="3" cols="40" placeholder="Paste encrypted code here..."
+            style="color: rgb(62, 141, 210); border: 2px solid rgb(62, 141, 210); padding: 8px;"></textarea>
+    </div>
+
+    <br>
+
+    <div style="Position: relative; text-align: center;">
+        <button onclick="decryptText()"
+            style="color: rgb(62, 141, 210); background: none; border: 2px solid rgb(62, 141, 210); padding: 8px 20px; cursor: pointer;">
+            Decrypt
+        </button>
+    </div>
+
+    <br>
+
+    <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+        <P>Recovered Message:</P>
+        <div id="recoveredOutput">
+            <P>-</P>
+        </div>
+    </div>
+
 </body>
 
 </html> <!--Code is Ended, Byee.-->
