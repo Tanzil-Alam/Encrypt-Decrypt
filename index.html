@@ -102,6 +102,28 @@
         document.getElementById("cipherOutput").value = b64;
         document.getElementById("cipherInput").value = b64;
     }
+
+    function decryptText() {
+        var cipher = document.getElementById("cipherInput").value.trim();
+        var outDiv = document.getElementById("recoveredOutput");
+        if (cipher === "") return;
+
+        try {
+            var b64 = cipher.replace(/-/g, "+").replace(/~/g, "/").replace(/_/g, "=");
+            var packed = atob(b64);
+            var bytes = [];
+
+            for (var i = 0; i + 7 <= packed.length; i += 7) {
+                var numPart = packed.substr(i + 2, 3);
+                bytes.push(parseInt(numPart, 10));
+            }
+
+            var recovered = new TextDecoder().decode(new Uint8Array(bytes));
+            outDiv.innerHTML = "<P>" + recovered + "</P>";
+        } catch (e) {
+            outDiv.innerHTML = "<P>Invalid Encrypted Code</P>";
+        }
+    }
 </script>
 
 </html> <!--Code is Ended, Byee.-->
