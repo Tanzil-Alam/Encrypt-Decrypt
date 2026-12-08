@@ -74,4 +74,34 @@
 
 </body>
 
+<script>
+    var noiseChars = "672892jdij-93`28~y_t98u2fh2847fj93jc4iujf";
+
+    function randomNoise(len) {
+        var out = "";
+        for (var i = 0; i < len; i++) {
+            var idx = Math.floor(Math.random() * noiseChars.length);
+            out += noiseChars.charAt(idx);
+        }
+        return out;
+    }
+
+    function encryptText() {
+        var text = document.getElementById("plainInput").value;
+        if (text === "") return;
+
+        var bytes = new TextEncoder().encode(text);
+        var packed = "";
+
+        for (var i = 0; i < bytes.length; i++) {
+            var codeStr = bytes[i].toString().padStart(3, "0");
+            packed += randomNoise(2) + codeStr + randomNoise(2);
+        }
+
+        var b64 = btoa(packed).replace(/\+/g, "-").replace(/\//g, "~").replace(/=/g, "_");
+        document.getElementById("cipherOutput").value = b64;
+        document.getElementById("cipherInput").value = b64;
+    }
+</script>
+
 </html> <!--Code is Ended, Byee.-->
