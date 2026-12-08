@@ -28,3 +28,6 @@ For making the packed bytes decode back into the exact original text without bre
 
 # Demo
 for watching the demo, go to - https://tanzil-alam.github.io/Encrypt-Decrypt/
+
+# Images
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/3c51d97e-9e96-42ba-b7a6-db90df9f794f" />
