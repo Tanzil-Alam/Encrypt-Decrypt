@@ -43,6 +43,19 @@
             style="color: rgb(62, 141, 210); border: 1px solid rgb(62, 141, 210); padding: 8px;"></textarea>
     </div>
 
+    <br>
+
+    <div style="Position: relative; text-align: center;">
+        <button onclick="copyCipher()"
+            style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 6px 16px; cursor: pointer;">
+            Copy Code
+        </button>
+    </div>
+
+    <div id="copyStatus" style="Position: relative; text-align: center; color: rgba(172, 205, 234, 0.87);">
+        <P></P>
+    </div>
+
     <br><br><br>
 
     <!-- User 2: Decrypt Section -->
@@ -100,7 +113,26 @@
 
         var b64 = btoa(packed).replace(/\+/g, "-").replace(/\//g, "~").replace(/=/g, "_");
         document.getElementById("cipherOutput").value = b64;
-        document.getElementById("cipherInput").value = b64;
+        document.getElementById("copyStatus").innerHTML = "<P></P>";
+    }
+
+    function copyCipher() {
+        var outBox = document.getElementById("cipherOutput");
+        var statusDiv = document.getElementById("copyStatus");
+        if (outBox.value === "") return;
+
+        outBox.select();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(outBox.value).then(function () {
+                statusDiv.innerHTML = "<P>Copied!</P>";
+            }, function () {
+                document.execCommand("copy");
+                statusDiv.innerHTML = "<P>Copied!</P>";
+            });
+        } else {
+            document.execCommand("copy");
+            statusDiv.innerHTML = "<P>Copied!</P>";
+        }
     }
 
     function decryptText() {

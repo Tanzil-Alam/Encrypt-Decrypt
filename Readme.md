@@ -27,4 +27,4 @@ For making the packed bytes decode back into the exact original text without bre
 6, kept everything in one simple html file. it helps to see everything and solve erros more fast and easily
 
 # Demo
-for watching the demo, go to - 
+for watching the demo, go to - https://tanzil-alam.github.io/Encrypt-Decrypt/
